@@ -8,20 +8,19 @@ class Solution :
         if not arr :
             return None
         
-        max_count = {}
-        
+        frequency = {}
         
         #found the frequence of all element
         
         for num in arr :
-            max_count[num] = max_count.get(num, 0) + 1
+            frequency[num] = frequency.get(num, 0) + 1
             
         
-        maximum = max(max_count.values()) 
+        maximum = max(frequency.values()) 
         
         #found the smallest number with highest frequency
         
-        minimum_number = min(num for num,count in max_count.items() 
+        minimum_number = min(num for num,count in frequency.items() 
                              if count == maximum )
         
         return minimum_number
@@ -34,15 +33,11 @@ def main():
     for i in range (n) :
         num = int(input("Enter number :"))
         
-        if num < 0 :
-            print("Please give positive number!")
-            return
-        
         arr.append(num)
     
     result = Solution()
-    max_occur = result.most_frequent_element(arr)
-    print("Most Frequent Element:",max_occur)
+    max_frequent = result.most_frequent_element(arr)
+    print("Most Frequent Element:",max_frequent)
     
     
 if __name__ == "__main__" :
